@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROAST MY CODE // TERMINAL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Cyber Grid Overlay -->
+    <div class="cyber-grid-bg"></div>
+    <div class="scanline-overlay"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-shell" class="app-shell">
+
+        <!-- ==========================================
+             TOP HUD HEADER BAR
+             ========================================== -->
+        <header class="hud-header">
+            <div class="brand-cluster">
+                <div class="brand-glitch-icon">&#9888;</div>
+                <div>
+                    <h1 class="brand-title">ROAST MY CODE <span class="brand-slash">//</span> TERMINAL</h1>
+                    <p class="brand-subtitle">TWO-STAGE STATIC COMPILER &amp; LOCAL LLM DIAGNOSTIC ENGINE</p>
+                </div>
+            </div>
+
+            <div class="telemetry-cluster">
+                <div class="status-pill status-ready" id="engine-status-pill">
+                    <span class="pulse-dot"></span>
+                    <span id="engine-status-text">TRUTH LAYER: READY</span>
+                </div>
+
+                <div class="status-pill status-ai" id="ai-status-pill">
+                    <span class="pulse-dot"></span>
+                    <span id="ai-status-text">LOCAL AI: PROBING...</span>
+                </div>
+
+                <button id="audio-toggle-btn" class="hud-icon-btn" title="Toggle Web Audio Synth FX">
+                    &#128266; SFX: ON
+                </button>
+            </div>
+
+            <div class="health-cluster">
+                <div class="health-label-row">
+                    <span class="health-caption">CODE INTEGRITY GAUGE</span>
+                    <span id="health-value-text" class="health-value">100%</span>
+                </div>
+                <div class="health-bar-track">
+                    <div id="health-bar-fill" class="health-bar-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             THREE-PANE IDE WORKSPACE (CSS GRID)
+             ========================================== -->
+        <main class="workspace-grid">
+
+            <!-- 1. LEFT PANE: CONTROL DECK -->
+            <aside class="panel control-deck">
+                <div class="panel-header">
+                    <span class="panel-tag">[01]</span>
+                    <h2 class="panel-title">CONTROL DECK</h2>
+                </div>
+
+                <div class="control-section">
+                    <label class="control-label">TARGET LANGUAGE COMPILER</label>
+                    <div class="lang-grid" id="lang-selector">
+                        <button class="lang-btn active" data-lang="python">
+                            <span class="lang-icon">&#128013;</span>
+                            <span>PYTHON</span>
+                        </button>
+                        <button class="lang-btn" data-lang="c">
+                            <span class="lang-icon">&#9881;</span>
+                            <span>C (GCC)</span>
+                        </button>
+                        <button class="lang-btn" data-lang="cpp">
+                            <span class="lang-icon">&#128640;</span>
+                            <span>C++ (G++)</span>
+                        </button>
+                        <button class="lang-btn" data-lang="web">
+                            <span class="lang-icon">&#127760;</span>
+                            <span>HTML/CSS/JS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="slider-header">
+                        <label class="control-label" for="intensity-slider">ROAST INTENSITY LEVEL</label>
+                        <span id="intensity-badge" class="intensity-badge">LVL 4 // EMOTIONAL DAMAGE</span>
+                    </div>
+                    <input
+                        type="range"
+                        id="intensity-slider"
+                        class="cyber-slider"
+                        min="1"
+                        max="4"
+                        value="4"
+                        step="1"
+                    >
+                    <div class="slider-ticks">
+                        <span>1: Mentor</span>
+                        <span>2: Senior</span>
+                        <span>3: Ramsay</span>
+                        <span>4: Savage</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label class="control-label">QUICK ARSENAL ACTIONS</label>
+                    <div class="utility-btn-group">
+                        <button id="load-sample-btn" class="cyber-btn secondary-btn">
+                            &#9763; LOAD BROKEN SAMPLE CODE
+                        </button>
+                        <button id="load-clean-btn" class="cyber-btn secondary-btn">
+                            &#10024; LOAD CLEAN S-RANK CODE
+                        </button>
+                        <button id="clear-editor-btn" class="cyber-btn ghost-btn">
+                            &#128465; PURGE EDITOR
+                        </button>
+                    </div>
+                </div>
+
+                <div class="roast-trigger-zone">
+                    <button id="roast-btn" class="roast-trigger-btn">
+                        <span class="roast-btn-glitch"></span>
+                        <span id="roast-btn-text">&#128293; ROAST MY CODE</span>
+                    </button>
+                    <p class="shortcut-hint">TIP: Click any diagnostic card on the right to jump to the exact buggy line.</p>
+                </div>
+            </aside>
+
+            <!-- 2. CENTER PANE: THE CODE ALTAR (EDITOR) -->
+            <section class="panel editor-panel">
+                <div class="panel-header editor-header">
+                    <div class="editor-header-left">
+                        <span class="panel-tag">[02]</span>
+                        <h2 class="panel-title">THE CODE ALTAR</h2>
+                        <span id="active-file-pill" class="file-pill">submission.py</span>
+                    </div>
+                    <div class="editor-header-right">
+                        <span id="highlighted-line-pill" class="highlight-pill hidden">JUMPED TO LINE: 1</span>
+                    </div>
+                </div>
+
+                <div class="editor-container" id="editor-container">
+                    <!-- Synchronized Line Numbers Gutter -->
+                    <div id="line-numbers" class="line-numbers">
+                        <div class="line-num">1</div>
+                    </div>
+
+                    <!-- Main Code Textarea -->
+                    <textarea
+                        id="code-editor"
+                        class="code-textarea"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        placeholder="// Paste or write your Python, C, C++, or HTML/CSS/JS code here..."
+                    ></textarea>
+                </div>
+
+                <footer class="editor-statusbar">
+                    <div class="status-item">
+                        <span class="status-key">LINES:</span>
+                        <span id="line-count">1</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-key">CHARS:</span>
+                        <span id="char-count">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-key">CURSOR:</span>
+                        <span id="cursor-pos">LN 1, COL 1</span>
+                    </div>
+                    <div class="status-item status-engine-right">
+                        <span class="status-key">ANALYZER:</span>
+                        <span id="active-analyzer-name">Python AST + Ruff</span>
+                    </div>
+                </footer>
+            </section>
+
+            <!-- 3. RIGHT PANE: ROAST & DIAGNOSTICS TERMINAL -->
+            <aside class="panel diagnostics-panel">
+                <div class="panel-header">
+                    <span class="panel-tag">[03]</span>
+                    <h2 class="panel-title">ROAST &amp; DIAGNOSTICS</h2>
+                </div>
+
+                <div class="diagnostics-scroll-body">
+
+                    <!-- Rank Stamp & Summary Card -->
+                    <div id="rank-card" class="rank-card">
+                        <div class="rank-meta">
+                            <span class="rank-caption">VERDICT STAMP</span>
+                            <h3 id="rank-title" class="rank-title">AWAITING SUBMISSION</h3>
+                            <span id="roast-persona-tag" class="persona-tag">MODE: STANDBY</span>
+                        </div>
+                        <div id="rank-badge" class="rank-badge rank-idle">
+                            --
+                        </div>
+                    </div>
+
+                    <!-- AI Roast Terminal Box -->
+                    <div class="roast-terminal-box">
+                        <div class="terminal-box-header">
+                            <span>&#129302; STAGE-2 AI ROAST STREAM</span>
+                            <span id="ai-mode-badge" class="mini-badge">STANDBY</span>
+                        </div>
+                        <div id="roast-output" class="roast-output">
+                            Select a language on the left, click "LOAD BROKEN SAMPLE CODE" (or type your own code), and smash the "ROAST MY CODE" button to unleash static analysis + local LLM brutality.
+                        </div>
+                    </div>
+
+                    <!-- Stage 1 Truth Layer Bug List -->
+                    <div class="issues-section">
+                        <div class="terminal-box-header">
+                            <span>&#128269; STAGE-1 COMPILER DIAGNOSTICS</span>
+                            <span id="issue-count-badge" class="mini-badge">0 ISSUES</span>
+                        </div>
+
+                        <div id="issues-list" class="issues-list">
+                            <div class="empty-issues-state">
+                                No diagnostics yet. Run an analysis to inspect line-by-line compiler bugs and suggested fixes.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
